@@ -1,0 +1,24 @@
+# Optional: lets you create the web service from this file (Render dashboard > New > Blueprint).
+# You can also create it by hand; see the README for both routes.
+services:
+  - type: web
+    name: meridian-health
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true

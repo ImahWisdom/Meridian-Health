@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled connection in production
+  directUrl = env("DIRECT_URL")   // direct connection, used for migrations
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  ref       String   @unique
+  service   String
+  doctor    String
+  date      String
+  time      String
+  name      String
+  email     String
+  phone     String   @default("")
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+
+  manageToken    String    @unique // private link token for the patient's cancel/reschedule page
+  reminderSentAt DateTime? // set once the day-before reminder email has been sent
+
+  @@unique([doctor, date, time])
+}

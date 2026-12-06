@@ -1,0 +1,16 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{-webkit-text-size-adjust:100%}
+body{@apply bg-white font-sans text-ink antialiased}
+:focus-visible{outline:2px solid #0E5A4A;outline-offset:2px;border-radius:6px}
+::selection{background:#D4EC73;color:#05261F}
+@layer components{
+  .container-x{@apply mx-auto w-full max-w-6xl px-5 sm:px-8}
+  .btn{@apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50}
+  .btn-primary{@apply bg-brand text-white hover:bg-brand-600}
+  .btn-outline{@apply border border-line bg-white text-ink hover:border-brand hover:text-brand}
+  .btn-lime{@apply bg-lime text-brand-900 hover:bg-[#c6de62]}
+  .input{@apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/20}
+  .label{@apply mb-1.5 block text-sm font-medium text-ink}
+  .chip{@apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-sm text-muted}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
